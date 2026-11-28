@@ -1,5 +1,8 @@
 name: Release
 on:
+  push:
+    branches: [main]
+  pull_request:
   release:
     types: [published]
   workflow_dispatch:
@@ -11,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate release
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -25,6 +29,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
       - name: Install Android build tools
@@ -32,8 +39,14 @@ jobs:
       - name: Test
         run: python3 tools/test.py
       - name: Build
-        run: python3 tools/build.py --android-platform 35 --version "${GITHUB_REF_NAME#v}"
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            python3 tools/build.py --android-platform 35 --version "${GITHUB_REF_NAME#v}"
+          else
+            python3 tools/build.py --android-platform 35
+          fi
       - name: Attach plugin assets to the release
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

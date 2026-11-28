@@ -1,86 +1,81 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/ks_plugin_banner_dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/ks_plugin_banner_light.svg" />
-    <img alt="Kiosk Satellite for Home Assistant" src="assets/ks_plugin_banner_default.svg" width="650" />
-  </picture>
-</h1>
+# Denmark Photos
 
-This repository holds the [Kiosk Satellite](https://github.com/jxlarrea/kiosk-satellite) plugin SDK, its documentation and **Hello World**, a working starter template. It also keeps the list behind **Community Plugins**, the plugin directory on [kiosksatellite.com](https://kiosksatellite.com/plugins/) and under **Plugin Manager > Browse plugins** in Kiosk Satellite.
+A simple Kiosk Satellite screensaver showing photographs from Denmark:
+Nyhavn in Copenhagen, Grenen in Skagen, and Hammershus on Bornholm.
+Just photos: no countdown, Christmas animations, captions, or music.
+All images are bundled, so the screensaver works offline.
 
-Hello World needs Kiosk Satellite 2026.10.45 or newer. Older versions refuse to install it.
-
-If you installed Hello World, [Hello World starter template](docs/getting-started.md#hello-world-starter-template) walks through what it does.
-
-## Submit your plugin
-
-Listed plugins show up on kiosksatellite.com and in Plugin Manager with their icons, stars and downloads. People install them there with one click.
-
-### Before you submit
-
-Your plugin needs:
-
-- **A public GitHub repository** that holds one plugin and all of its source code, with a license file GitHub recognizes.
-- **A stable release built by GitHub Actions.** The Release workflow in this template attaches the manifest, the ZIP and its checksum for you. Kiosk Satellite refuses files you attach by hand, and so does the check.
-- **A README** that says what the plugin does, which settings it has and where it sends data, if anywhere. Kiosk Satellite shows it before anyone installs the plugin. It must include the Installation section with the **Install in Kiosk Satellite** button from [Add an install button](#add-an-install-button).
-- **A descriptive name.** Don't name the plugin after a trademark or another product alone, such as "Music Assistant". Say what it does with it instead, such as "Music Assistant Control".
-- **A unique plugin ID** in `kiosk-satellite-plugin.json`. Keep it once you are listed. A new ID needs a new submission.
-- **A minimum Kiosk Satellite version.** Set `minAppVersion` in `kiosk-satellite-plugin.json` to the oldest Kiosk Satellite release the plugin works on, such as `2026.10.40`. It must name a published release. See [Minimum Kiosk Satellite version](docs/creating-plugins.md#minimum-kiosk-satellite-version).
-- **An icon**, if you want one: a 256 by 256 PNG in `assets/` named by the `icon` field of the manifest. Without one the directory shows the generic plugin icon. Use your own artwork or the official, unmodified logo of the service the plugin connects to, the way Home Assistant shows integration logos. Don't use the logo of a product the plugin has nothing to do with or the Kiosk Satellite logo. With a service's logo, say in the README that the plugin isn't affiliated with that company. If the logo's owner objects, the plugin switches to a generic icon.
-
-Submit from the GitHub account that owns the repository. For a repository that belongs to an organization, make your membership of it public first.
-
-### Steps
-
-1. Run the same check the submission runs from a clone of this repository:
-
-    ```sh
-    python3 tools/community_plugins.py check https://github.com/owner/plugin
-    ```
-
-    Set `GITHUB_TOKEN` if GitHub limits your requests.
-2. Open a [Submit a plugin](https://github.com/jxlarrea/kiosk-satellite-plugins/issues/new?template=submit-plugin.yml) issue and paste your repository URL.
-3. Wait for the check. It posts its results on the issue within a minute or two. If something fails, fix it, publish a new release if needed and edit the issue to run the check again.
-4. A maintainer reads the code and approves the plugin. The issue then closes and your plugin shows up within 12 hours.
-
-### After you are listed
-
-- **Updates:** publish releases the way you already do. The directory picks up your latest stable release twice a day.
-- **Problems:** if a new release fails the check or the repository goes private or archived, the plugin drops out of the directory until a good release fixes it.
-- **Removal:** open a [Remove a plugin](https://github.com/jxlarrea/kiosk-satellite-plugins/issues/new?template=remove-plugin.yml) issue.
-
-### Add an install button
-
-Every listed plugin's README needs a one-click install button. It opens the plugin in the reader's Kiosk Satellite, where they review it and choose **Trust and install**. Hello World's button looks like this:
-
-[![Install in Kiosk Satellite](assets/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=jxlarrea/kiosk-satellite-plugins)
-
-Copy this Installation section into your README. Replace `owner/plugin` with your repository and `My Plugin` with your plugin's name:
-
-```markdown
 ## Installation
 
-### Community Plugins (Recommended)
+[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=JannicSJensen/ks-plugins)
 
-My Plugin is listed in [Community Plugins](https://kiosksatellite.com/plugins/). Use the button below to open it in your Kiosk Satellite and install it.
+1. In Kiosk Satellite, open **Settings > Plugin Manager** and turn on **Enable Plugins**.
+2. Choose **Add plugin**, paste `https://github.com/JannicSJensen/ks-plugins`, and choose **Preview**.
+3. Review the plugin, choose **Trust and install**, and enable **Denmark Photos**.
+4. Open **Screensaver > Screensaver mode** and choose **Denmark (Denmark Photos)**.
+   It can also be selected in a screensaver schedule.
 
-[![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=owner/plugin)
+Requires Kiosk Satellite **2026.11.14** or newer and Android **7.0** or newer.
+The plugin is not yet listed in the Community Plugins directory.
+Kiosk Satellite still handles idle timeout, brightness, dismissal, and stock widgets.
+Disable those widgets in Kiosk Satellite if you want only the images.
 
-Or search for `My Plugin` in **Settings > Plugin Manager > Browse plugins** in Kiosk Satellite.
+## Settings
 
-### Manual
+| Setting | Default | Behavior |
+| --- | --- | --- |
+| Time per photo | 30 seconds | Rotate through the three photos every 5-600 seconds. |
+| Photo sizing | Fill | Fill covers the screen and crops edges; Fit shows the whole image on black. |
 
-1. Open **Settings > Plugin Manager** in Kiosk Satellite and turn on **Enable Plugins**.
-2. Choose **Add plugin**, paste `https://github.com/owner/plugin` and choose **Preview**.
-3. Review the plugin and choose **Trust and install**.
+Settings apply immediately. Rotation pauses while the document is hidden.
+
+## Privacy
+
+The plugin makes no network requests and sends no data anywhere. It only declares
+the `screensaver` capability. Photos are included in the verified plugin package.
+Kiosk Satellite contacts GitHub to install and update the plugin.
+
+## Photo credits and licenses
+
+The photos retain their own Creative Commons licenses, separate from the code.
+Bundled files are Wikimedia Commons 1280-pixel thumbnails, resized with no other
+edits. Fill mode crops only the displayed view. Attribution is also included in
+the installed package at `assets/denmark/photos/credits.json`.
+
+| Photo / original source | Photographer | License |
+| --- | --- | --- |
+| [2018 - Nyhavn on sunset](https://commons.wikimedia.org/wiki/File:2018_-_Nyhavn_on_sunset.jpg) | Moahim | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Grenen, Skagen, Dinamarca, 2019-09-09, DD 01](https://commons.wikimedia.org/wiki/File:Grenen,_Skagen,_Dinamarca,_2019-09-09,_DD_01.jpg) | Diego Delso | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Hammershus 01](https://commons.wikimedia.org/wiki/File:Hammershus_01.jpg) | aconcagua | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+
+## Development and releases
+
+Built from the [Kiosk Satellite plugin starter and SDK](https://github.com/jxlarrea/kiosk-satellite-plugins).
+The upstream SDK documentation and examples are retained in `docs/` and `examples/`;
+their Hello World examples describe the upstream template, not this plugin.
+No code or artwork from the Christmas Village screensaver is used.
+
+With Python 3, Node.js 18+, JDK 17+, and an Android SDK configured:
+
+```sh
+python3 tools/test.py
+python3 tools/build.py
 ```
 
-## Create a plugin
+The build produces `dist/denmark-photos-1.0.0.zip`, its SHA-256 checksum,
+and `dist/kiosk-satellite-plugin.json`. The package must stay below 4 MiB,
+including the photos.
 
-Plugins are Java code that runs inside Kiosk Satellite. They can draw over the dashboard, add screensavers and voice skins and publish entities to Home Assistant. Start from Hello World, which already shows every feature of the SDK.
+To change photos, replace the bundled JPEGs and update the credits in both
+this README and `assets/denmark/photos/credits.json`. Keep the filenames or
+update `assets/denmark/slideshow.js`. Only use photos you have permission to distribute.
 
-Read [Getting started](docs/getting-started.md) to build Hello World, change it into your own plugin and publish your first release.
+For a release, update the manifest version and changelog, commit and push,
+then publish the matching GitHub release tag, such as `v1.0.0`.
+The **Release** GitHub Actions workflow tests and builds the plugin, then attaches
+the ZIP, checksum, and manifest. Installable release assets must be built by Actions.
 
-## License
+## Code license
 
-[Apache-2.0](LICENSE). Kiosk Satellite has its own application license.
+[Apache-2.0](LICENSE), including the upstream SDK and build tools.
+Photographs are licensed separately as credited above.

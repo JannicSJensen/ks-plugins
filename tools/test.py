@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise Hello World against the SDK without a device."""
+"""Exercise Denmark Photos against the SDK without a device."""
 import os
 import sys
 from pathlib import Path
@@ -23,7 +23,7 @@ except ValueError as error:
 sources = [*sorted((root / 'sdk/src').rglob('*.java')), *sorted((root / 'src').rglob('*.java')), *sorted((root / 'tests').rglob('*.java'))]
 with tempfile.TemporaryDirectory(prefix='kiosk-plugin-test-') as directory:
     subprocess.run([tool('javac'), '--release', '8', '-cp', platform, '-d', directory, *map(str, sources)], check=True)
-    for test in ['HelloWorldTest', 'me.jxl.kiosk.plugins.hello.ShizukuDemoTest', 'me.jxl.kiosk.plugins.hello.HomeAssistantDemoTest', 'me.jxl.kiosk.plugins.hello.VoiceDemoTest', 'me.jxl.kiosk.plugins.hello.VoiceSkinDemoTest', 'me.jxl.kiosk.plugins.hello.IntercomDemoTest', 'me.jxl.kiosk.plugins.hello.AlarmDemoTest', 'me.jxl.kiosk.plugins.hello.OverlayDemoTest', 'me.jxl.kiosk.plugins.hello.ListDemoTest', 'me.jxl.kiosk.plugins.hello.ActionDemoTest', 'me.jxl.kiosk.plugins.hello.LinkDemoTest', 'me.jxl.kiosk.plugins.hello.SetupDemoTest', 'me.jxl.kiosk.plugins.hello.BarcodeDemoTest', 'me.jxl.kiosk.plugins.hello.CameraDemoTest', 'me.jxl.kiosk.plugins.hello.MusicAssistantDemoTest', 'me.jxl.kiosk.plugins.hello.StatsDemoTest', 'me.jxl.kiosk.plugins.hello.ArchivePlayerDemoTest']:
+    for test in ['DenmarkPhotosTest']:
         subprocess.run([tool('java'), '-ea', '-cp', os.pathsep.join([directory, platform]), test], check=True)
 
 subprocess.run([sys.executable, str(root / 'tools/test_android_sdk.py')], check=True)
@@ -33,3 +33,5 @@ subprocess.run([sys.executable, str(root / 'tools/test_plugin_manifest.py')], ch
 subprocess.run([sys.executable, str(root / "tools/test_plugin_assets.py")], check=True)
 
 subprocess.run([sys.executable, str(root / "tools/test_community_plugins.py")], check=True)
+
+subprocess.run(['node', '--test', str(root / 'tests/slideshow.test.js')], check=True)

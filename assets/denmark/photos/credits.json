@@ -1,0 +1,29 @@
+{
+  "modifications": "Wikimedia Commons 1280-pixel thumbnails; resized, no other edits. Fill mode crops only the displayed view.",
+  "photos": [
+    {
+      "file": "nyhavn.jpg",
+      "title": "2018 - Nyhavn on sunset",
+      "author": "Moahim",
+      "source": "https://commons.wikimedia.org/wiki/File:2018_-_Nyhavn_on_sunset.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "file": "skagen.jpg",
+      "title": "Grenen, Skagen, Dinamarca, 2019-09-09, DD 01",
+      "author": "Diego Delso",
+      "source": "https://commons.wikimedia.org/wiki/File:Grenen,_Skagen,_Dinamarca,_2019-09-09,_DD_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    {
+      "file": "bornholm.jpg",
+      "title": "Hammershus 01",
+      "author": "aconcagua",
+      "source": "https://commons.wikimedia.org/wiki/File:Hammershus_01.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  ]
+}
