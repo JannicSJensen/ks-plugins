@@ -12,7 +12,7 @@ public final class DenmarkPhotosTest {
         int removals;
         public void publishScreensaverAsset(String key, String title, String entry, Map<String, Object> data) {
             assert "denmark".equals(key);
-            assert "Denmark".equals(title);
+            assert "Denmark Christmas".equals(title);
             assert "denmark/index.html".equals(entry);
             this.data = new HashMap<>(data);
             publications++;
@@ -33,6 +33,10 @@ public final class DenmarkPhotosTest {
         plugin.start(host, Collections.emptyMap());
         assert Double.valueOf(30).equals(host.data.get("interval"));
         assert "cover".equals(host.data.get("fit"));
+        assert "Steady".equals(host.data.get("snow"));
+        assert Boolean.TRUE.equals(host.data.get("santa"));
+        assert Boolean.TRUE.equals(host.data.get("candle"));
+        assert Double.valueOf(120).equals(host.data.get("santaInterval"));
         plugin.configure(Collections.emptyMap());
         assert host.publications == 1 : "Unchanged settings restarted the slideshow";
 
@@ -43,6 +47,33 @@ public final class DenmarkPhotosTest {
         assert host.publications == 2;
         assert Double.valueOf(60).equals(host.data.get("interval"));
         assert "contain".equals(host.data.get("fit"));
+        settings.put("snow", "Blizzard");
+        settings.put("santa", false);
+        settings.put("candle", false);
+        settings.put("santaInterval", 300);
+        plugin.configure(settings);
+        assert host.publications == 3;
+        assert "Blizzard".equals(host.data.get("snow"));
+        assert Boolean.FALSE.equals(host.data.get("santa"));
+        assert Boolean.FALSE.equals(host.data.get("candle"));
+        assert Double.valueOf(300).equals(host.data.get("santaInterval"));
+        for (String key : new String[] { "snow", "santa", "santaInterval", "candle" }) {
+            Object saved = settings.get(key);
+            settings.put(key, "invalid");
+            try {
+                plugin.configure(settings);
+                throw new AssertionError("Invalid animation setting accepted: " + key);
+            } catch (IllegalArgumentException expected) {}
+            settings.put(key, saved);
+        }
+        for (double invalid : new double[] { 0, 1801, Double.NaN, Double.POSITIVE_INFINITY }) {
+            settings.put("santaInterval", invalid);
+            try {
+                plugin.configure(settings);
+                throw new AssertionError("Invalid flyby interval accepted");
+            } catch (IllegalArgumentException expected) {}
+        }
+        settings.put("santaInterval", 300);
 
         for (Object invalid : new Object[] { 0, 601, Double.NaN, Double.POSITIVE_INFINITY, "30", null }) {
             settings.put("interval", invalid);
@@ -57,14 +88,14 @@ public final class DenmarkPhotosTest {
             plugin.configure(settings);
             throw new AssertionError("Invalid sizing accepted");
         } catch (IllegalArgumentException expected) {}
-        assert host.publications == 2 : "Invalid settings changed the renderer";
+        assert host.publications == 3 : "Invalid settings changed the renderer";
 
         plugin.stop();
         assert host.removals == 1;
         plugin.stop();
         assert host.removals == 1;
         plugin.start(host, Collections.emptyMap());
-        assert host.publications == 3 : "Restart did not restore the renderer";
+        assert host.publications == 4 : "Restart did not restore the renderer";
         plugin.stop();
     }
 }

@@ -23,22 +23,47 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
         if (!"Fill".equals(fit) && !"Fit".equals(fit)) {
             throw new IllegalArgumentException("Photo sizing must be Fill or Fit.");
         }
+        Object snow = settings.containsKey("snow") ? settings.get("snow") : "Steady";
+        if (!"Off".equals(snow) && !"Light".equals(snow) &&
+            !"Steady".equals(snow) && !"Blizzard".equals(snow)) {
+            throw new IllegalArgumentException("Snowfall must be Off, Light, Steady or Blizzard.");
+        }
+        Object santa = settings.containsKey("santa") ? settings.get("santa") : true;
+        if (!(santa instanceof Boolean)) {
+            throw new IllegalArgumentException("Santa flies past must be a boolean.");
+        }
+        Object candle = settings.containsKey("candle") ? settings.get("candle") : true;
+        if (!(candle instanceof Boolean)) {
+            throw new IllegalArgumentException("Danish calendar candle must be a boolean.");
+        }
+        Object santaInterval = settings.containsKey("santaInterval") ? settings.get("santaInterval") : 120;
+        if (!(santaInterval instanceof Number)) {
+            throw new IllegalArgumentException("Santa flyby interval must be a number.");
+        }
+        double santaSeconds = ((Number) santaInterval).doubleValue();
+        if (!Double.isFinite(santaSeconds) || santaSeconds < 30 || santaSeconds > 1800) {
+            throw new IllegalArgumentException("Santa flyby interval must be between 30 and 1800 seconds.");
+        }
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("interval", seconds);
         data.put("fit", "Fit".equals(fit) ? "contain" : "cover");
+        data.put("snow", snow);
+        data.put("santa", santa);
+        data.put("candle", candle);
+        data.put("santaInterval", santaSeconds);
         return data;
     }
 
     @Override public void start(PluginHost host, Map<String, Object> settings) {
         this.host = host;
         configure(settings);
-        host.status("Ready. Choose Denmark in Screensaver > Screensaver mode.", false);
+        host.status("Ready. Choose Denmark Christmas in Screensaver > Screensaver mode.", false);
     }
 
     @Override public void configure(Map<String, Object> settings) {
         Map<String, Object> data = options(settings);
         if (!data.equals(published)) {
-            host.publishScreensaverAsset("denmark", "Denmark", "denmark/index.html", data);
+            host.publishScreensaverAsset("denmark", "Denmark Christmas", "denmark/index.html", data);
             published = data;
         }
     }

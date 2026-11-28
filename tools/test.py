@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise Denmark Photos against the SDK without a device."""
+"""Exercise Denmark Christmas against the SDK without a device."""
 import os
 import sys
 from pathlib import Path
@@ -34,4 +34,4 @@ subprocess.run([sys.executable, str(root / "tools/test_plugin_assets.py")], chec
 
 subprocess.run([sys.executable, str(root / "tools/test_community_plugins.py")], check=True)
 
-subprocess.run(['node', '--test', str(root / 'tests/slideshow.test.js')], check=True)
+subprocess.run(['node', '--test', *map(str, sorted((root / 'tests').glob('*.test.js')))], check=True)

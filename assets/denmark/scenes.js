@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+const DENMARK_SCENES = [
+  { src: "photos/nyhavn.png", title: "Nyhavn, Copenhagen" },
+  { src: "photos/skagen.png", title: "Grenen, Skagen" },
+  { src: "photos/bornholm.png", title: "Hammershus, Bornholm" },
+  { src: "photos/tivoli.png", title: "Tivoli Gardens, Copenhagen" },
+  { src: "photos/rosenborg.png", title: "Rosenborg Castle, Copenhagen" },
+  { src: "photos/amalienborg.png", title: "Amalienborg, Copenhagen" },
+  { src: "photos/christiansborg.png", title: "Christiansborg, Copenhagen" },
+  { src: "photos/kronborg.png", title: "Kronborg Castle, Helsingor" },
+  { src: "photos/frederiksborg.png", title: "Frederiksborg Castle, Hillerod" },
+  { src: "photos/fredensborg.png", title: "Fredensborg Palace" },
+  { src: "photos/roskilde.png", title: "Roskilde Cathedral" },
+  { src: "photos/aarhus.png", title: "Den Gamle By, Aarhus" },
+  { src: "photos/ribe.png", title: "Ribe" },
+  { src: "photos/odense.png", title: "Odense old town" },
+  { src: "photos/aalborg.png", title: "Aalborg old town" },
+  { src: "photos/egeskov.png", title: "Egeskov Castle, Funen" },
+  { src: "photos/sonderho.png", title: "Sonderho, Fano" },
+  { src: "photos/svendborg.png", title: "Svendborg waterfront" },
+  { src: "photos/aeroskobing.png", title: "Aeroskobing, Aero" },
+  { src: "photos/mons-klint.png", title: "Mons Klint" },
+  { src: "photos/stevns-klint.png", title: "Stevns Klint" },
+  { src: "photos/rubjerg-knude.png", title: "Rubjerg Knude Lighthouse" },
+  { src: "photos/lokken.png", title: "Lokken beach" }
+];

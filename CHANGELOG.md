@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- Reimagined Nyhavn, Skagen, and Bornholm as snowy Christmas pixel-art scenes.
+- Added 20 more known Danish locations, for 23 offline scenes in total.
+- Added falling pixel snow with four intensity settings.
+- Added Santa's flying sleigh and animated reindeer with configurable flyby timing.
+- Added a Danish pixel-art calendar candle that burns through December 1-24, with a flickering flame and automatic yearly reset.
+- Renamed the plugin to Denmark Christmas while preserving its ID, screensaver key, and existing settings.
+
 ## 1.0.0
 
 - Initial Denmark Photos screensaver with offline photos of Nyhavn, Skagen, and Bornholm.

@@ -1,8 +1,8 @@
 {
-  "modifications": "Wikimedia Commons 1280-pixel thumbnails; resized, no other edits. Fill mode crops only the displayed view.",
+  "modifications": "AI-assisted Christmas pixel-art adaptations of the first three source photographs. All artwork cropped into individual scenes, resized to 480 pixels wide and quantized to 64 colors. Fill mode crops only the displayed view.",
   "photos": [
     {
-      "file": "nyhavn.jpg",
+      "file": "nyhavn.png",
       "title": "2018 - Nyhavn on sunset",
       "author": "Moahim",
       "source": "https://commons.wikimedia.org/wiki/File:2018_-_Nyhavn_on_sunset.jpg",
@@ -10,7 +10,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
-      "file": "skagen.jpg",
+      "file": "skagen.png",
       "title": "Grenen, Skagen, Dinamarca, 2019-09-09, DD 01",
       "author": "Diego Delso",
       "source": "https://commons.wikimedia.org/wiki/File:Grenen,_Skagen,_Dinamarca,_2019-09-09,_DD_01.jpg",
@@ -18,12 +18,41 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
     },
     {
-      "file": "bornholm.jpg",
+      "file": "bornholm.png",
       "title": "Hammershus 01",
       "author": "aconcagua",
       "source": "https://commons.wikimedia.org/wiki/File:Hammershus_01.jpg",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
     }
-  ]
+  ],
+  "adaptationAuthor": "JannicSJensen, with AI assistance",
+  "originalArtwork": {
+    "author": "JannicSJensen, with AI assistance",
+    "description": "Original Christmas pixel-art interpretations of Danish landmarks, not documentary photographs.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "files": [
+      "tivoli.png",
+      "rosenborg.png",
+      "amalienborg.png",
+      "christiansborg.png",
+      "kronborg.png",
+      "frederiksborg.png",
+      "fredensborg.png",
+      "roskilde.png",
+      "aarhus.png",
+      "ribe.png",
+      "odense.png",
+      "aalborg.png",
+      "egeskov.png",
+      "sonderho.png",
+      "svendborg.png",
+      "aeroskobing.png",
+      "mons-klint.png",
+      "stevns-klint.png",
+      "rubjerg-knude.png",
+      "lokken.png"
+    ]
+  }
 }

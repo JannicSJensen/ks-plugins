@@ -2,11 +2,7 @@
 (() => {
   "use strict";
 
-  const photos = [
-    { src: "photos/nyhavn.jpg", title: "Nyhavn, Copenhagen" },
-    { src: "photos/skagen.jpg", title: "Grenen, Skagen" },
-    { src: "photos/bornholm.jpg", title: "Hammershus, Bornholm" }
-  ];
+  const photos = DENMARK_SCENES;
   const photo = document.getElementById("photo");
   const error = document.getElementById("error");
   let options;
@@ -17,23 +13,36 @@
     }
     if (options.interval === undefined) options.interval = 30;
     if (options.fit === undefined) options.fit = "cover";
+    if (options.snow === undefined) options.snow = "Steady";
+    if (options.santa === undefined) options.santa = true;
+    if (options.santaInterval === undefined) options.santaInterval = 120;
+    if (options.candle === undefined) options.candle = true;
     if (!Number.isFinite(options.interval) || options.interval < 5 || options.interval > 600 ||
-        !["cover", "contain"].includes(options.fit)) {
+        !["cover", "contain"].includes(options.fit) ||
+        !["Off", "Light", "Steady", "Blizzard"].includes(options.snow) ||
+        typeof options.santa !== "boolean" || !Number.isFinite(options.santaInterval) ||
+        options.santaInterval < 30 || options.santaInterval > 1800 ||
+        typeof options.candle !== "boolean") {
       throw new Error("Invalid slideshow settings.");
     }
+    new DenmarkChristmas(document.getElementById("effects"), options);
   } catch (failure) {
-    error.textContent = "Cannot start Denmark Photos: " + failure.message;
+    error.textContent = "Cannot start Denmark Christmas: " + failure.message;
     error.hidden = false;
     return;
   }
 
   photo.style.objectFit = options.fit;
+  if (options.fit === "cover") {
+    photo.style.animation = "pan " + options.interval / 2 + "s ease-in-out infinite alternate";
+  }
   let next = 0;
   let timer;
   let loading = false;
 
   function schedule() {
     clearTimeout(timer);
+    photo.style.animationPlayState = document.hidden ? "paused" : "running";
     if (!document.hidden && !loading) {
       timer = setTimeout(advance, options.interval * 1000);
     }
