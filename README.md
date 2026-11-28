@@ -5,7 +5,7 @@ falling pixel snow, Santa flying across the sky in his sleigh with three reindee
 and a Danish calendar candle (*kalenderlys*) that burns down day by day.
 Snowy roofs, warm windows, festive trees, and a limited 64-color palette give the
 scenes an 8-bit holiday look. Everything is bundled and works offline.
-No countdown, captions, or music.
+The Danish weekday and date are centered at the top. No countdown, scene captions, or music.
 
 ## Installation
 
@@ -44,6 +44,7 @@ added to the rotation. These are artistic interpretations, not documentary photo
 
 | Setting | Default | Behavior |
 | --- | --- | --- |
+| Show day and date | On | Danish weekday and full date centered at the top, using the kiosk's local date and time. |
 | Time per scene | 30 seconds | Rotate through all 23 scenes every 5-600 seconds. |
 | Scene sizing | Fill | Fill covers the screen and slowly pans across cropped scenery; Fit shows the whole scene on black. |
 | Snowfall | Steady | Off, Light, Steady, or Blizzard. Blizzard adds faster snow and stronger wind. |
@@ -54,6 +55,8 @@ added to the rotation. These are artistic interpretations, not documentary photo
 Settings apply immediately. Scene rotation and animation pause while the document
 is hidden; Santa's timer resumes without skipping ahead. The effects use a small
 pixel canvas and draw at up to 30 frames per second.
+The date updates automatically at midnight and refreshes when the screensaver
+becomes visible again. Turn it off in **Plugin Manager > Denmark Christmas > Show day and date**.
 
 ## Danish calendar candle
 
@@ -106,7 +109,7 @@ python3 tools/test.py
 python3 tools/build.py
 ```
 
-The build produces `dist/denmark-photos-1.1.0.zip`, its SHA-256 checksum,
+The build produces `dist/denmark-photos-1.2.0.zip`, its SHA-256 checksum,
 and `dist/kiosk-satellite-plugin.json`. The package must stay below 4 MiB,
 including the artwork.
 
@@ -118,7 +121,7 @@ For a browser preview, serve `assets/denmark/` with a local web server and open
 `index.html`. The default preview includes snow and Santa.
 
 For a release, update the manifest version and changelog, commit and push,
-then publish the matching GitHub release tag, such as `v1.1.0`.
+then publish the matching GitHub release tag, such as `v1.2.0`.
 The **Release** GitHub Actions workflow tests and builds the plugin, then attaches
 the ZIP, checksum, and manifest. Installable release assets must be built by Actions.
 

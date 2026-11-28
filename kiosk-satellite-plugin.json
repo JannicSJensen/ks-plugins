@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "denmark-photos",
   "name": "Denmark Christmas",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "apiVersion": 1,
   "minAndroidSdk": 24,
   "minAppVersion": "2026.11.14",
@@ -12,6 +12,13 @@
   "license": "Apache-2.0",
   "capabilities": ["screensaver"],
   "settings": [
+    {
+      "key": "showDayDate",
+      "type": "boolean",
+      "title": "Show day and date",
+      "default": true,
+      "description": "Show the Danish weekday and full date centered at the top, using the kiosk's local clock."
+    },
     {
       "key": "interval",
       "type": "number",

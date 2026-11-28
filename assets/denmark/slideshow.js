@@ -17,15 +17,17 @@
     if (options.santa === undefined) options.santa = true;
     if (options.santaInterval === undefined) options.santaInterval = 120;
     if (options.candle === undefined) options.candle = true;
+    if (options.showDayDate === undefined) options.showDayDate = true;
     if (!Number.isFinite(options.interval) || options.interval < 5 || options.interval > 600 ||
         !["cover", "contain"].includes(options.fit) ||
         !["Off", "Light", "Steady", "Blizzard"].includes(options.snow) ||
         typeof options.santa !== "boolean" || !Number.isFinite(options.santaInterval) ||
         options.santaInterval < 30 || options.santaInterval > 1800 ||
-        typeof options.candle !== "boolean") {
+        typeof options.candle !== "boolean" || typeof options.showDayDate !== "boolean") {
       throw new Error("Invalid slideshow settings.");
     }
     new DenmarkChristmas(document.getElementById("effects"), options);
+    new DayDateHeader(document.getElementById("day-date"), options.showDayDate);
   } catch (failure) {
     error.textContent = "Cannot start Denmark Christmas: " + failure.message;
     error.hidden = false;

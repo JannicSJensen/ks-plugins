@@ -11,6 +11,10 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
     private Map<String, Object> published;
 
     private static Map<String, Object> options(Map<String, Object> settings) {
+        Object showDayDate = settings.containsKey("showDayDate") ? settings.get("showDayDate") : true;
+        if (!(showDayDate instanceof Boolean)) {
+            throw new IllegalArgumentException("Show day and date must be a boolean.");
+        }
         Object interval = settings.containsKey("interval") ? settings.get("interval") : 30;
         if (!(interval instanceof Number)) {
             throw new IllegalArgumentException("Time per photo must be a number.");
@@ -45,6 +49,7 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
             throw new IllegalArgumentException("Santa flyby interval must be between 30 and 1800 seconds.");
         }
         Map<String, Object> data = new LinkedHashMap<>();
+        data.put("showDayDate", showDayDate);
         data.put("interval", seconds);
         data.put("fit", "Fit".equals(fit) ? "contain" : "cover");
         data.put("snow", snow);

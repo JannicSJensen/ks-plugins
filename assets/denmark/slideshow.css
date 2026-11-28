@@ -27,6 +27,24 @@ html, body {
   pointer-events: none;
 }
 
+#day-date {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  box-sizing: border-box;
+  padding: 0.25rem 0.75rem;
+  text-align: center;
+  color: #fff4db;
+  background: rgba(8, 23, 44, 0.75);
+  font: bold clamp(14px, 2.5vw, 28px)/1.4 monospace;
+  text-shadow: 2px 2px #000;
+  pointer-events: none;
+}
+
 #error {
   position: absolute;
   z-index: 1;

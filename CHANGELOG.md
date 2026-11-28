@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Added the Danish weekday and full date, centered at the top of the screensaver.
+- Added a Show day and date toggle in the plugin settings, enabled by default.
+- Date follows the kiosk's local clock and updates across midnight and screensaver resume.
+
 ## 1.1.0
 
 - Reimagined Nyhavn, Skagen, and Bornholm as snowy Christmas pixel-art scenes.

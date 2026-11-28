@@ -18,6 +18,7 @@ function setup(options = {}) {
   const listeners = {};
   let timerId = 0;
   let animationOptions;
+  let showDayDate;
   const document = {
     hidden: false,
     getElementById: (id) => id === "photo" ? photo : error,
@@ -26,6 +27,7 @@ function setup(options = {}) {
   vm.runInNewContext(sceneScript + "\n" + script, {
     document,
     DenmarkChristmas: function (canvas, options) { animationOptions = options; },
+    DayDateHeader: function (element, enabled) { showDayDate = enabled; },
     location: { hash: "#" + encodeURIComponent(JSON.stringify(options)) },
     Image: function () { pending.push(this); },
     setTimeout: (callback, delay) => {
@@ -39,7 +41,7 @@ function setup(options = {}) {
     timers.delete(id);
     timer.callback();
   }
-  return { photo, error, pending, timers, document, listeners, tick, animationOptions };
+  return { photo, error, pending, timers, document, listeners, tick, animationOptions, showDayDate };
 }
 
 test("loads bundled photos before display, rotates and wraps", () => {
@@ -98,7 +100,7 @@ test("reports broken photos, keeps the current image, then recovers", () => {
 test("invalid settings fail visibly without starting a slideshow", () => {
   for (const options of [null, [], { interval: 0 }, { interval: "30" }, { fit: "stretch" },
     { snow: "Rain" }, { santa: "true" }, { santaInterval: 0 }, { santaInterval: 1801 },
-    { candle: "true" }]) {
+    { candle: "true" }, { showDayDate: "true" }]) {
     const state = setup(options);
     assert.equal(state.error.hidden, false);
     assert.match(state.error.textContent, /Cannot start Denmark Christmas/);
@@ -113,9 +115,11 @@ test("passes animation defaults for existing installations and honors disabled e
   assert.equal(defaults.animationOptions.santa, true);
   assert.equal(defaults.animationOptions.santaInterval, 120);
   assert.equal(defaults.animationOptions.candle, true);
-  const disabled = setup({ snow: "Off", santa: false, santaInterval: 300, candle: false });
+  assert.equal(defaults.showDayDate, true);
+  const disabled = setup({ snow: "Off", santa: false, santaInterval: 300, candle: false, showDayDate: false });
   assert.equal(disabled.animationOptions.snow, "Off");
   assert.equal(disabled.animationOptions.santa, false);
   assert.equal(disabled.animationOptions.santaInterval, 300);
   assert.equal(disabled.animationOptions.candle, false);
+  assert.equal(disabled.showDayDate, false);
 });
