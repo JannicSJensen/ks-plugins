@@ -4,6 +4,7 @@
 
   const photos = DENMARK_SCENES;
   const photo = document.getElementById("photo");
+  const sceneLocation = document.getElementById("scene-location");
   const error = document.getElementById("error");
   let options;
   try {
@@ -18,12 +19,14 @@
     if (options.santaInterval === undefined) options.santaInterval = 120;
     if (options.candle === undefined) options.candle = true;
     if (options.showDayDate === undefined) options.showDayDate = true;
+    if (options.showLocation === undefined) options.showLocation = false;
     if (!Number.isFinite(options.interval) || options.interval < 5 || options.interval > 600 ||
         !["cover", "contain"].includes(options.fit) ||
         !["Off", "Light", "Steady", "Blizzard"].includes(options.snow) ||
         typeof options.santa !== "boolean" || !Number.isFinite(options.santaInterval) ||
         options.santaInterval < 30 || options.santaInterval > 1800 ||
-        typeof options.candle !== "boolean" || typeof options.showDayDate !== "boolean") {
+        typeof options.candle !== "boolean" || typeof options.showDayDate !== "boolean" ||
+        typeof options.showLocation !== "boolean") {
       throw new Error("Invalid slideshow settings.");
     }
     new DenmarkChristmas(document.getElementById("effects"), options);
@@ -58,6 +61,8 @@
     pending.onload = () => {
       photo.src = item.src;
       photo.alt = item.title;
+      sceneLocation.textContent = item.title;
+      sceneLocation.hidden = !options.showLocation;
       photo.hidden = false;
       error.hidden = true;
       loading = false;

@@ -12,6 +12,7 @@ const scenes = vm.runInNewContext(sceneScript + "\nDENMARK_SCENES;");
 
 function setup(options = {}) {
   const photo = { style: {}, hidden: true };
+  const sceneLocation = { hidden: true };
   const error = { hidden: true };
   const pending = [];
   const timers = new Map();
@@ -21,7 +22,7 @@ function setup(options = {}) {
   let showDayDate;
   const document = {
     hidden: false,
-    getElementById: (id) => id === "photo" ? photo : error,
+    getElementById: (id) => ({ photo, "scene-location": sceneLocation }[id] || error),
     addEventListener: (name, listener) => { listeners[name] = listener; }
   };
   vm.runInNewContext(sceneScript + "\n" + script, {
@@ -41,7 +42,7 @@ function setup(options = {}) {
     timers.delete(id);
     timer.callback();
   }
-  return { photo, error, pending, timers, document, listeners, tick, animationOptions, showDayDate };
+  return { photo, sceneLocation, error, pending, timers, document, listeners, tick, animationOptions, showDayDate };
 }
 
 test("loads bundled photos before display, rotates and wraps", () => {
@@ -57,6 +58,8 @@ test("loads bundled photos before display, rotates and wraps", () => {
     assert.equal(fs.existsSync(path.join(__dirname, "../assets/denmark", image.src)), true);
     image.onload();
     assert.equal(state.photo.src, image.src);
+    assert.equal(state.sceneLocation.textContent, scene.title);
+    assert.equal(state.sceneLocation.hidden, true);
     assert.equal(state.photo.hidden, false);
     assert.equal(state.timers.values().next().value.delay, 5000);
     if (index < sequence.length - 1) state.tick();
@@ -100,7 +103,7 @@ test("reports broken photos, keeps the current image, then recovers", () => {
 test("invalid settings fail visibly without starting a slideshow", () => {
   for (const options of [null, [], { interval: 0 }, { interval: "30" }, { fit: "stretch" },
     { snow: "Rain" }, { santa: "true" }, { santaInterval: 0 }, { santaInterval: 1801 },
-    { candle: "true" }, { showDayDate: "true" }]) {
+    { candle: "true" }, { showDayDate: "true" }, { showLocation: "true" }]) {
     const state = setup(options);
     assert.equal(state.error.hidden, false);
     assert.match(state.error.textContent, /Cannot start Denmark Christmas/);
@@ -116,10 +119,17 @@ test("passes animation defaults for existing installations and honors disabled e
   assert.equal(defaults.animationOptions.santaInterval, 120);
   assert.equal(defaults.animationOptions.candle, true);
   assert.equal(defaults.showDayDate, true);
-  const disabled = setup({ snow: "Off", santa: false, santaInterval: 300, candle: false, showDayDate: false });
+  assert.equal(defaults.sceneLocation.hidden, true);
+  const enabled = setup({ showLocation: true });
+  enabled.pending[0].onload();
+  assert.equal(enabled.sceneLocation.textContent, scenes[0].title);
+  assert.equal(enabled.sceneLocation.hidden, false);
+  const disabled = setup({ snow: "Off", santa: false, santaInterval: 300, candle: false, showDayDate: false, showLocation: false });
   assert.equal(disabled.animationOptions.snow, "Off");
   assert.equal(disabled.animationOptions.santa, false);
   assert.equal(disabled.animationOptions.santaInterval, 300);
   assert.equal(disabled.animationOptions.candle, false);
   assert.equal(disabled.showDayDate, false);
+  disabled.pending[0].onload();
+  assert.equal(disabled.sceneLocation.hidden, true);
 });

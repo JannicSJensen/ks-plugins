@@ -37,6 +37,7 @@ public final class DenmarkPhotosTest {
         assert Boolean.TRUE.equals(host.data.get("santa"));
         assert Boolean.TRUE.equals(host.data.get("candle"));
         assert Boolean.TRUE.equals(host.data.get("showDayDate"));
+        assert Boolean.FALSE.equals(host.data.get("showLocation"));
         assert Double.valueOf(120).equals(host.data.get("santaInterval"));
         plugin.configure(Collections.emptyMap());
         assert host.publications == 1 : "Unchanged settings restarted the slideshow";
@@ -52,6 +53,7 @@ public final class DenmarkPhotosTest {
         settings.put("santa", false);
         settings.put("candle", false);
         settings.put("showDayDate", false);
+        settings.put("showLocation", true);
         settings.put("santaInterval", 300);
         plugin.configure(settings);
         assert host.publications == 3;
@@ -59,8 +61,9 @@ public final class DenmarkPhotosTest {
         assert Boolean.FALSE.equals(host.data.get("santa"));
         assert Boolean.FALSE.equals(host.data.get("candle"));
         assert Boolean.FALSE.equals(host.data.get("showDayDate"));
+        assert Boolean.TRUE.equals(host.data.get("showLocation"));
         assert Double.valueOf(300).equals(host.data.get("santaInterval"));
-        for (String key : new String[] { "snow", "santa", "santaInterval", "candle", "showDayDate" }) {
+        for (String key : new String[] { "snow", "santa", "santaInterval", "candle", "showDayDate", "showLocation" }) {
             Object saved = settings.get(key);
             settings.put(key, "invalid");
             try {

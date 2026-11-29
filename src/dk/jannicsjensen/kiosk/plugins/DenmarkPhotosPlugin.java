@@ -15,6 +15,10 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
         if (!(showDayDate instanceof Boolean)) {
             throw new IllegalArgumentException("Show day and date must be a boolean.");
         }
+        Object showLocation = settings.containsKey("showLocation") ? settings.get("showLocation") : false;
+        if (!(showLocation instanceof Boolean)) {
+            throw new IllegalArgumentException("Show scene location must be a boolean.");
+        }
         Object interval = settings.containsKey("interval") ? settings.get("interval") : 30;
         if (!(interval instanceof Number)) {
             throw new IllegalArgumentException("Time per photo must be a number.");
@@ -50,6 +54,7 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
         }
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("showDayDate", showDayDate);
+        data.put("showLocation", showLocation);
         data.put("interval", seconds);
         data.put("fit", "Fit".equals(fit) ? "contain" : "cover");
         data.put("snow", snow);

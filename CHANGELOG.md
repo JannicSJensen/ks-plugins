@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Added an optional scene location label at the bottom of the screensaver.
+
 ## 1.2.0
 
 - Added the Danish weekday and full date, centered at the top of the screensaver.
