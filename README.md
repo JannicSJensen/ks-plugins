@@ -27,6 +27,10 @@ Already using Denmark Photos 1.0.0? Update it in Plugin Manager. This is the sam
 plugin, with the same ID and screensaver key: existing selections, schedules,
 scene timing, and Fill/Fit settings are retained. Snow, Santa, and the calendar candle start enabled.
 
+If an update from an earlier version says the plugin did not stop cleanly,
+restart Kiosk Satellite. Leave Denmark Christmas disabled, install the update
+using its check-for-updates button, then enable it again.
+
 ## Denmark locations
 
 The original three locations have been reimagined for Christmas, with **20 more**
@@ -112,7 +116,7 @@ python3 tools/test.py
 python3 tools/build.py
 ```
 
-The build produces `dist/denmark-photos-1.3.0.zip`, its SHA-256 checksum,
+The build produces `dist/denmark-photos-1.3.1.zip`, its SHA-256 checksum,
 and `dist/kiosk-satellite-plugin.json`. The package must stay below 4 MiB,
 including the artwork.
 
@@ -124,7 +128,7 @@ For a browser preview, serve `assets/denmark/` with a local web server and open
 `index.html`. The default preview includes snow and Santa.
 
 For a release, update the manifest version and changelog, commit and push,
-then publish the matching GitHub release tag, such as `v1.2.0`.
+then publish the matching GitHub release tag, such as `v1.3.1`.
 The **Release** GitHub Actions workflow tests and builds the plugin, then attaches
 the ZIP, checksum, and manifest. Installable release assets must be built by Actions.
 

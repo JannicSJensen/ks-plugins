@@ -85,10 +85,7 @@ public final class DenmarkPhotosPlugin implements KioskPlugin {
     @Override public void onEvent(String event, Map<String, Object> payload) {}
 
     @Override public void stop() {
-        if (host != null) {
-            host.removeScreensaver("denmark");
-            host = null;
-            published = null;
-        }
+        host = null;
+        published = null;
     }
 }

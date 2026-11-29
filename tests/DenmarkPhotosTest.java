@@ -10,7 +10,12 @@ public final class DenmarkPhotosTest {
         Map<String, Object> data;
         int publications;
         int removals;
+        boolean active = true;
+        void requireActive() {
+            if (!active) throw new IllegalStateException("Host has been revoked");
+        }
         public void publishScreensaverAsset(String key, String title, String entry, Map<String, Object> data) {
+            requireActive();
             assert "denmark".equals(key);
             assert "Denmark Christmas".equals(title);
             assert "denmark/index.html".equals(entry);
@@ -18,13 +23,14 @@ public final class DenmarkPhotosTest {
             publications++;
         }
         public void removeScreensaver(String key) {
+            requireActive();
             assert "denmark".equals(key);
             removals++;
         }
         public void showWindow(String title, String message, String label) { throw new AssertionError(); }
         public void hideWindow() { throw new AssertionError(); }
         public void log(String message) {}
-        public void status(String message, boolean error) { assert !error; }
+        public void status(String message, boolean error) { requireActive(); assert !error; }
     }
 
     public static void main(String[] args) {
@@ -96,12 +102,15 @@ public final class DenmarkPhotosTest {
         } catch (IllegalArgumentException expected) {}
         assert host.publications == 3 : "Invalid settings changed the renderer";
 
+        host.active = false;
         plugin.stop();
-        assert host.removals == 1;
+        assert host.removals == 0;
         plugin.stop();
-        assert host.removals == 1;
-        plugin.start(host, Collections.emptyMap());
-        assert host.publications == 4 : "Restart did not restore the renderer";
+        assert host.removals == 0;
+        Host restartedHost = new Host();
+        plugin.start(restartedHost, Collections.emptyMap());
+        assert restartedHost.publications == 1 : "Restart did not restore the renderer";
+        restartedHost.active = false;
         plugin.stop();
     }
 }

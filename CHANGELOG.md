@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Fixed plugin shutdown so updates and disabling no longer call a revoked host.
+
 ## 1.3.0
 
 - Added an optional scene location label at the bottom of the screensaver.
